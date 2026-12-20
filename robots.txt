@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /spasibo.html
+
+Sitemap: https://raykhert1979-design.github.io/mini-uslugi/sitemap.xml
