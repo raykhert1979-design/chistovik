@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Мини-услуги — расшифровка аудио и видео, обложки для маркетплейсов, ретушь старых фото</title>
-<meta name="description" content="Расшифровка аудио и видео в текст от 20 ₽/мин, обложки для карточек Wildberries и Ozon от 390 ₽, реставрация старых фотографий от 150 ₽. Оплата через ЮKassa, чек самозанятого.">
+<title>Чистовик — расшифровка аудио и видео в текст онлайн</title>
+<meta name="description" content="Загрузите запись — получите текст в TXT и DOCX. Расшифровка аудио и видео от 20 ₽ в минуту, минимум 100 ₽. Файлы MP3 и OGG до 4 часов, оплата через ЮKassa, чек самозанятого.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Мини-услуги">
-<meta property="og:title" content="Мини-услуги — расшифровки, обложки, ретушь фото">
-<meta property="og:description" content="Мелкие задачи — быстро и без переплат. Расшифровка записей, карточки для маркетплейсов, восстановление старых фото.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='Arial'%3E%D0%9C%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="Чистовик">
+<meta property="og:title" content="Чистовик — расшифровка аудио и видео в текст">
+<meta property="og:description" content="Загрузите запись — получите текст. 20 ₽ за минуту, оплата через ЮKassa, результат в TXT и DOCX.">
+<meta property="og:url" content="https://raykhert1979-design.github.io/chistovik/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='Arial'%3E%D0%A7%3C/text%3E%3C/svg%3E">
 <style>
-:root{--ink:#0f172a;--muted:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--accent:#1d4ed8;--accent-2:#f59e0b;--ok:#15803d}
+:root{--ink:#0f172a;--muted:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--accent:#1d4ed8;--ok:#15803d}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
 .container{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -27,7 +28,8 @@ header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:bl
 .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
 .btn.ghost:hover{background:#eff6ff}
 .btn.small{padding:9px 15px;font-size:14px;border-radius:10px}
-.hero{padding:64px 0 44px;text-align:center}
+.btn:disabled{background:#94a3b8;cursor:default;transform:none}
+.hero{padding:64px 0 40px;text-align:center}
 .hero h1{font-size:42px;line-height:1.15;margin:0 0 16px;letter-spacing:-.5px}
 .hero h1 .hl{color:var(--accent)}
 .hero .sub{font-size:18px;color:var(--muted);max-width:760px;margin:0 auto 26px}
@@ -35,186 +37,170 @@ header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:bl
 .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .badge{font-size:13px;color:#334155;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
 .badge b{color:var(--ok);font-weight:700}
-.section{padding:48px 0}
+.section{padding:44px 0}
 .section h2{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.3px}
-.section .lead{color:var(--muted);max-width:720px;margin:0 0 24px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-.card .ico{width:44px;height:44px;border-radius:12px;background:#eff6ff;color:var(--accent);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
-.card h3{margin:0 0 6px;font-size:19px;line-height:1.3}
-.card p{margin:0;color:var(--muted);font-size:14.5px}
-.price{font-size:23px;font-weight:800;color:var(--accent);margin:14px 0 4px}
-.price small{font-size:13px;font-weight:500;color:var(--muted)}
-.card ul{margin:12px 0 18px;padding:0 0 0 18px;color:#334155;font-size:14.5px}
-.card ul li{margin:5px 0}
-.card .btn{margin-top:auto;text-align:center}
+.section .lead{color:var(--muted);max-width:720px;margin:0 0 22px}
+.upload-card{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 8px 30px rgba(15,23,42,.06)}
+.drop{border:2px dashed #cbd5e1;border-radius:16px;padding:28px 20px;text-align:center;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--accent);background:#eff6ff}
+.drop .ic{width:52px;height:52px;border-radius:14px;background:#eff6ff;color:var(--accent);display:grid;place-items:center;margin:0 auto 12px}
+.drop p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.drop .pick{display:inline-block;background:#fff;color:var(--accent);border:1.5px solid var(--accent);padding:10px 18px;border-radius:11px;font-weight:600;font-size:15px;cursor:pointer}
+.drop .pick:hover{background:#eff6ff}
+.drop input{display:none}
+.file-row{display:none;margin-top:16px;padding:12px 14px;background:#f1f5f9;border-radius:12px;font-size:14.5px;word-break:break-word}
+.file-row b{font-weight:600}
+.file-row span{color:var(--muted)}
+.err{display:none;margin-top:14px;padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;color:#991b1b;font-size:14.5px}
+.status{margin-top:16px;font-size:15px;color:#334155}
+.status .bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px}
+.status .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.actions-row{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--muted);margin:14px 0 0}
+.hint a{color:var(--accent)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .step .num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
 .step b{display:block;font-size:15.5px;margin-bottom:4px}
 .step span{color:var(--muted);font-size:14px}
-.paybox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:22px 24px}
+.price-big{font-size:38px;font-weight:800;color:var(--accent);line-height:1.1;margin:6px 0 4px}
+.price-big small{font-size:17px;font-weight:600;color:var(--muted)}
+.price-table{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.price-cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+.price-cell b{display:block;font-size:18px;color:var(--ink)}
+.price-cell span{color:var(--muted);font-size:13.5px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{margin:0 0 10px;font-size:18px}
+.panel ul{margin:0;padding:0 0 0 18px;color:#334155;font-size:14.5px}
+.panel ul li{margin:6px 0}
+.paybox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:22px 24px;margin-top:18px}
 .paybox h3{margin:0 0 8px;font-size:18px}
 .paybox p{margin:0;color:#334155;font-size:14.5px;max-width:860px}
-.form-wrap{max-width:660px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 8px 30px rgba(15,23,42,.06)}
-.form-wrap h3{margin:0 0 6px;font-size:21px}
-.form-wrap .hint{color:var(--muted);font-size:14px;margin:0 0 6px}
-label{display:block;font-weight:600;font-size:14px;margin:15px 0 6px}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
-textarea{resize:vertical;min-height:110px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:13.5px;color:var(--muted);font-weight:400}
-.check input{width:auto;margin-top:3px;flex:0 0 auto}
-.check a{color:var(--accent)}
-.form-wrap .btn{width:100%;margin-top:4px;padding:14px 20px;font-size:16px}
-.note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
 .faq{max-width:820px;margin:0 auto}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:10px}
 .faq summary{font-weight:600;cursor:pointer;font-size:15.5px}
 .faq details p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+.faq details a{color:var(--accent)}
 footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;margin-top:20px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
 .foot a{color:var(--accent);text-decoration:none}
 .foot a:hover{text-decoration:underline}
-@media(max-width:860px){.grid3{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav a.link{display:none}.hero h1{font-size:34px}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}.hero{padding:42px 0 30px}.hero h1{font-size:29px}.section{padding:36px 0}.form-wrap{padding:20px}}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.twocol{grid-template-columns:1fr}.price-table{grid-template-columns:repeat(2,1fr)}.nav a.link{display:none}.hero h1{font-size:34px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.hero{padding:42px 0 30px}.hero h1{font-size:29px}.section{padding:34px 0}.upload-card{padding:18px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="container nav">
-    <a class="logo" href="#top"><span class="mark">М</span> Мини-услуги</a>
-    <a class="link" href="#uslugi">Услуги</a>
-    <a class="link" href="#kak">Как работаем</a>
+    <a class="logo" href="#top"><span class="mark">Ч</span> Чистовик</a>
+    <a class="link" href="#kak">Как это работает</a>
+    <a class="link" href="#ceny">Цены</a>
     <a class="link" href="#faq">Вопросы</a>
-    <a class="btn small" href="#zayavka">Оставить заявку</a>
+    <a class="btn small" href="#zagruzka">Загрузить запись</a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="container">
-      <h1>Расшифровки, обложки и ретушь —<br><span class="hl">быстро и без переплат</span></h1>
-      <p class="sub">Мелкие задачи, которые можно закрыть сегодня: превратить запись разговора в текст, сделать карточку товара для Wildberries или Ozon, восстановить старое семейное фото. Оплата по ссылке ЮKassa, чек самозанятого.</p>
+      <h1>Расшифровка аудио и видео<br><span class="hl">в текст онлайн</span></h1>
+      <p class="sub">Загрузите запись встречи, интервью, лекции или подкаста — сервис автоматически превратит её в аккуратный текст. Цена известна до оплаты: 20 ₽ за минуту, минимум 100 ₽. Результат — файлы TXT и DOCX.</p>
       <div class="actions">
-        <a class="btn" href="#zayavka">Оставить заявку</a>
-        <a class="btn ghost" href="#uslugi">Посмотреть цены</a>
+        <a class="btn" href="#zagruzka">Загрузить запись</a>
+        <a class="btn ghost" href="#ceny">Цены и форматы</a>
       </div>
       <div class="badges">
-        <span class="badge"><b>✓</b> Ответ в течение дня</span>
+        <span class="badge"><b>✓</b> Файл до 4 часов и 1 ГБ</span>
         <span class="badge"><b>✓</b> Оплата через ЮKassa</span>
-        <span class="badge"><b>✓</b> Чек НПД</span>
-        <span class="badge"><b>✓</b> Правки до результата</span>
+        <span class="badge"><b>✓</b> TXT и DOCX</span>
+        <span class="badge"><b>✓</b> Чек самозанятого</span>
       </div>
     </div>
   </section>
 
-  <section class="section" id="uslugi">
+  <section class="section" id="zagruzka">
     <div class="container">
-      <h2>Услуги и цены</h2>
-      <p class="lead">Берите разовую задачу — подписка не нужна. Точную цену называем до начала работы, после того как увидим объём.</p>
-      <div class="grid3">
+      <h2 style="text-align:center">Загрузите файл и получите текст</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto;text-align:center">Подходят файлы MP3 и OGG/OPUS. Сначала загрузите файл — сервис сам определит длительность и покажет точную стоимость. Оплата только после этого.</p>
 
-        <div class="card">
-          <div class="ico">🎙</div>
-          <h3>Расшифровка аудио и видео</h3>
-          <p>Созвоны, интервью, лекции, подкасты — в аккуратный текст.</p>
-          <div class="price">от 20 ₽ <small>/ минута</small><br><small>минимум 100 ₽</small></div>
-          <ul>
-            <li>Текст в TXT или DOCX</li>
-            <li>Абзацы и разметка по смыслу</li>
-            <li>Срочно — за 2–4 часа (×1,5)</li>
-            <li>Файл можно прислать ссылкой</li>
-          </ul>
-          <button class="btn" type="button" data-service="Расшифровка аудио/видео">Заказать расшифровку</button>
+      <div class="upload-card">
+        <div class="drop" id="drop">
+          <div class="ic" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3"/></svg>
+          </div>
+          <p>Перетащите файл сюда или выберите на компьютере</p>
+          <label class="pick" for="file">Выбрать файл</label>
+          <input type="file" id="file" accept=".mp3,.ogg,.oga,.opus,audio/mpeg,audio/ogg">
         </div>
 
-        <div class="card">
-          <div class="ico">🛍</div>
-          <h3>Обложки для карточек товара</h3>
-          <p>Wildberries, Ozon, Яндекс Маркет: вырежем товар, подберём фон, добавим продающий текст.</p>
-          <div class="price">390 ₽ <small>/ слайд</small><br><small>пакет 5 слайдов — 1490 ₽</small></div>
-          <ul>
-            <li>Формат 900×1200 (3:4) или 1:1</li>
-            <li>Фон под нишу товара</li>
-            <li>Текст и плашки преимуществ</li>
-            <li>Одна бесплатная правка</li>
-          </ul>
-          <button class="btn" type="button" data-service="Обложка для маркетплейса">Заказать обложку</button>
-        </div>
+        <div class="file-row" id="fileRow"></div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="status" id="status" hidden></div>
 
-        <div class="card">
-          <div class="ico">🖼</div>
-          <h3>Ретушь и восстановление фото</h3>
-          <p>Вернём к жизни старые снимки: уберём царапины, шум и пятна, повысим резкость.</p>
-          <div class="price">150 ₽ <small>/ фото</small><br><small>10 фото — 1200 ₽</small></div>
-          <ul>
-            <li>Скан или фотография с телефона</li>
-            <li>Царапины, трещины, шум, выцветание</li>
-            <li>Увеличение и цветокоррекция</li>
-            <li>Удаление фона для портрета</li>
-          </ul>
-          <button class="btn" type="button" data-service="Ретушь/восстановление фото">Заказать ретушь</button>
+        <div class="actions-row">
+          <button class="btn" id="go" type="button" disabled>Загрузить и узнать стоимость</button>
+          <span class="hint" style="margin:0">MP3, OGG/OPUS · до 1 ГБ · до 4 часов</span>
         </div>
-
+        <p class="hint">Нажимая кнопку, вы соглашаетесь на обработку данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>. Дальше откроется защищённая страница оплаты ЮKassa; после оплаты расшифровка начнётся автоматически, а результат откроется на странице «Спасибо».</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="kak">
     <div class="container">
-      <h2>Как работаем</h2>
-      <p class="lead">Без личного кабинета и долгих согласований — всё через почту или мессенджер.</p>
+      <h2>Как это работает</h2>
+      <p class="lead">Без переписки и ожидания ответа: всё происходит на сайте автоматически.</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><b>Оставляете заявку</b><span>Опишите задачу и срок, приложите ссылку на файл.</span></div>
-        <div class="step"><div class="num">2</div><b>Согласуем</b><span>Отвечаем в течение дня и называем точную цену.</span></div>
-        <div class="step"><div class="num">3</div><b>Оплата</b><span>Присылаем ссылку ЮKassa — карта или СБП. Чек НПД.</span></div>
-        <div class="step"><div class="num">4</div><b>Получаете результат</b><span>Присылаем файл на почту или в мессенджер.</span></div>
-      </div>
-      <div class="paybox" style="margin-top:20px">
-        <h3>Оплата и гарантии</h3>
-        <p>Оплата проходит на стороне ЮKassa: данные карты на сайте не сохраняются. Если результат не подошёл по согласованному ТЗ — доработаем бесплатно или вернём деньги. Чек самозанятого формируется в «Моём налоге» и приходит по почте или на телефон.</p>
+        <div class="step"><div class="num">1</div><b>Загружаете файл</b><span>MP3 или OGG/OPUS, до 4 часов и 1 ГБ.</span></div>
+        <div class="step"><div class="num">2</div><b>Видите цену</b><span>Длительность и сумма считаются автоматически — до оплаты.</span></div>
+        <div class="step"><div class="num">3</div><b>Оплачиваете</b><span>Картой или через СБП на странице ЮKassa.</span></div>
+        <div class="step"><div class="num">4</div><b>Получаете текст</b><span>Распознавание запускается само; файлы TXT и DOCX приходят на страницу результата.</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="zayavka">
+  <section class="section" id="ceny">
     <div class="container">
-      <div class="form-wrap">
-        <h3>Оставить заявку</h3>
-        <p class="hint">Опишите задачу — ответим в течение дня и назовём точную цену.</p>
-        <form action="https://formsubmit.co/6423a985a51035b1f0a5e672daeba64b" method="POST">
-          <input type="hidden" name="_subject" value="Заявка с сайта Мини-услуги">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://raykhert1979-design.github.io/mini-uslugi/spasibo.html">
+      <h2>Цены</h2>
+      <p class="lead">Платите только за длительность записи. Точная сумма показывается после загрузки файла, до оплаты.</p>
+      <div class="panel">
+        <div class="price-big">20 ₽ <small>за минуту</small></div>
+        <p style="margin:0;color:var(--muted);font-size:14.5px">Минимальный заказ — 100 ₽ (записи до 5 минут). Минуты считаются с округлением вверх.</p>
+        <div class="price-table">
+          <div class="price-cell"><b>до 5 мин</b><span>100 ₽</span></div>
+          <div class="price-cell"><b>10 мин</b><span>200 ₽</span></div>
+          <div class="price-cell"><b>30 мин</b><span>600 ₽</span></div>
+          <div class="price-cell"><b>1 час</b><span>1200 ₽</span></div>
+          <div class="price-cell"><b>4 часа</b><span>4800 ₽</span></div>
+        </div>
+      </div>
 
-          <label for="f-name">Ваше имя</label>
-          <input type="text" id="f-name" name="Имя" placeholder="Как к вам обращаться" required>
+      <div class="twocol" style="margin-top:18px">
+        <div class="panel">
+          <h3>Что в результате</h3>
+          <ul>
+            <li>Текст записи, разбитый на абзацы</li>
+            <li>Два формата: TXT и DOCX</li>
+            <li>Распознавание русской речи</li>
+            <li>Ссылки на скачивание действуют 7 дней</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Требования к файлу</h3>
+          <ul>
+            <li>Формат: MP3 или OGG/OPUS</li>
+            <li>Длительность: до 4 часов</li>
+            <li>Размер: до 1 ГБ</li>
+            <li>Другие форматы (WAV, M4A, MP4) сконвертируйте в MP3 заранее</li>
+          </ul>
+        </div>
+      </div>
 
-          <label for="f-contact">Контакт</label>
-          <input type="text" id="f-contact" name="Контакт" placeholder="Телефон, e-mail или мессенджер" required>
-
-          <label for="f-service">Услуга</label>
-          <select id="f-service" name="Услуга">
-            <option value="Расшифровка аудио/видео">Расшифровка аудио/видео</option>
-            <option value="Обложка для маркетплейса">Обложка для маркетплейса</option>
-            <option value="Ретушь/восстановление фото">Ретушь/восстановление фото</option>
-            <option value="Другое">Другое</option>
-          </select>
-
-          <label for="f-task">Задача и ссылка на файл</label>
-          <textarea id="f-task" name="Задача" rows="5" placeholder="Коротко опишите задачу, объём и сроки. Ссылку на файл (Яндекс.Диск, Облако Mail и т.п.) можно вставить сюда же." required></textarea>
-
-          <label class="check">
-            <input type="checkbox" name="Согласие" value="да" required>
-            <span>Согласен(на) на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
-          </label>
-
-          <button class="btn" type="submit">Отправить заявку</button>
-          <p class="note">Или напишите на <a href="mailto:rajhert2018@yandex.ru">rajhert2018@yandex.ru</a></p>
-        </form>
+      <div class="paybox">
+        <h3>Оплата и гарантии</h3>
+        <p>Оплата проходит на стороне ЮKassa: данные карты на сайте не вводятся и не сохраняются. Если сервис не смог расшифровать ваш файл — напишите на <a href="mailto:rajhert2018@yandex.ru" style="color:var(--accent)">rajhert2018@yandex.ru</a>, вернём оплату. Чек самозанятого (НПД) формируется в «Моём налоге» и приходит на указанные при оплате почту или телефон.</p>
       </div>
     </div>
   </section>
@@ -224,24 +210,32 @@ footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;margin-to
       <h2 style="text-align:center">Частые вопросы</h2>
       <div class="faq" style="margin-top:22px">
         <details>
-          <summary>Как передать большой файл?</summary>
-          <p>Ссылкой на Яндекс.Диск, Облако Mail или другой файлообменник — вставьте её в поле «Задача». Если ссылки нет, договоримся о передаче в мессенджере после ответа на заявку.</p>
+          <summary>Какие форматы файлов подходят?</summary>
+          <p>MP3 и OGG/OPUS. Файлы WAV, M4A и видео MP4 пока не принимаются: перед загрузкой сконвертируйте их в MP3 в любом конвертере.</p>
         </details>
         <details>
-          <summary>Насколько быстро вы делаете?</summary>
-          <p>Расшифровка часа записи — обычно 2–3 часа. Обложки и ретушь — 1–2 дня. Срочные заказы берём с надбавкой ×1,5.</p>
+          <summary>Какой максимальный размер записи?</summary>
+          <p>До 4 часов и до 1 ГБ на один файл. Если запись длиннее, разбейте её на части — каждую часть можно оплатить отдельно.</p>
         </details>
         <details>
-          <summary>Что, если результат не понравится?</summary>
-          <p>В пределах согласованного ТЗ правим бесплатно. Если задача не решена — возвращаем оплату.</p>
+          <summary>Когда будет готов текст?</summary>
+          <p>Расшифровка запускается автоматически сразу после оплаты. Обычно это занимает несколько минут; срок зависит от длины записи. Не закрывайте страницу результата — на ней появится готовый текст и ссылки на скачивание.</p>
+        </details>
+        <details>
+          <summary>Насколько точен текст?</summary>
+          <p>Распознавание автоматическое. Качество зависит от слышимости записи, шума и количества голосов. Мы не обещаем дословную точность в шумных записях, но сервис аккуратно разбивает текст на абзацы и сохраняет знаки препинания, которые распознаёт.</p>
+        </details>
+        <details>
+          <summary>Что, если результат не устроит?</summary>
+          <p>Если сервис не смог расшифровать файл или произошла ошибка — напишите на <a href="mailto:rajhert2018@yandex.ru">rajhert2018@yandex.ru</a>, вернём оплату.</p>
+        </details>
+        <details>
+          <summary>Что происходит с моим файлом?</summary>
+          <p>Файл загружается в облачное хранилище и обрабатывается сервисом распознавания Яндекс Cloud. Исходный файл удаляется сразу после расшифровки. Готовый текст хранится 7 дней, после чего удаляется автоматически.</p>
         </details>
         <details>
           <summary>Вы даёте чек?</summary>
-          <p>Да, исполнитель — самозанятый (НПД). Чек формируется в «Моём налоге» и приходит на почту или телефон, указанные вами.</p>
-        </details>
-        <details>
-          <summary>Можно оживить старое фото (анимация)?</summary>
-          <p>На старте — нет: для этого нужны внешние платные сервисы. Зато делаем качественную ретушь, восстановление и увеличение снимков.</p>
+          <p>Да, исполнитель — самозанятый (плательщик НПД). Чек формируется в «Моём налоге» и приходит на почту или телефон, указанные при оплате.</p>
         </details>
       </div>
     </div>
@@ -250,29 +244,178 @@ footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;margin-to
 
 <footer>
   <div class="container foot">
-    <div>© 2026 Мини-услуги · самозанятый, НПД</div>
+    <div>© 2026 Чистовик · самозанятый, НПД</div>
     <div><a href="mailto:rajhert2018@yandex.ru">rajhert2018@yandex.ru</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
 
 <script>
-document.querySelectorAll('[data-service]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var sel = document.getElementById('f-service');
-    if (sel) sel.value = btn.getAttribute('data-service');
-    var target = document.getElementById('zayavka');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(function () { var n = document.getElementById('f-name'); if (n) n.focus(); }, 550);
+(function () {
+  var API = 'https://d5di06qt6pankda15h1l.c9rejyzt.apigw.yandexcloud.net';
+  var EXTS = ['mp3', 'ogg', 'oga', 'opus'];
+  var MAX_BYTES = 1024 * 1024 * 1024;
+  var file = null;
+  var busy = false;
+
+  var drop = document.getElementById('drop');
+  var input = document.getElementById('file');
+  var fileRow = document.getElementById('fileRow');
+  var errEl = document.getElementById('err');
+  var statusEl = document.getElementById('status');
+  var goBtn = document.getElementById('go');
+
+  function extOf(name) {
+    var i = name.lastIndexOf('.');
+    return i < 0 ? '' : name.slice(i + 1).toLowerCase();
+  }
+  function fmtSize(n) {
+    if (n >= 1048576) return (n / 1048576).toFixed(n >= 104857600 ? 0 : 1).replace('.', ',') + ' МБ';
+    return Math.max(1, Math.round(n / 1024)) + ' КБ';
+  }
+  function showErr(msg) {
+    if (!msg) { errEl.style.display = 'none'; errEl.textContent = ''; return; }
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  }
+  function setStatus(text, pct) {
+    if (text === null) { statusEl.hidden = true; statusEl.innerHTML = ''; return; }
+    statusEl.hidden = false;
+    statusEl.innerHTML = '';
+    var line = document.createElement('div');
+    line.textContent = text;
+    statusEl.appendChild(line);
+    if (typeof pct === 'number') {
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      var fill = document.createElement('i');
+      fill.style.width = Math.round(pct * 100) + '%';
+      bar.appendChild(fill);
+      statusEl.appendChild(bar);
+    }
+  }
+  function setFile(f) {
+    showErr('');
+    setStatus(null);
+    if (!f) { file = null; fileRow.style.display = 'none'; goBtn.disabled = true; return; }
+    var ext = extOf(f.name);
+    if (EXTS.indexOf(ext) < 0) {
+      showErr('Этот формат не поддерживается. Загрузите файл MP3 или OGG/OPUS — при необходимости сконвертируйте запись заранее.');
+      input.value = '';
+      file = null; fileRow.style.display = 'none'; goBtn.disabled = true;
+      return;
+    }
+    if (f.size <= 0) {
+      showErr('Файл пустой — выберите запись с аудио.');
+      file = null; fileRow.style.display = 'none'; goBtn.disabled = true;
+      return;
+    }
+    if (f.size > MAX_BYTES) {
+      showErr('Файл больше 1 ГБ. Разбейте запись на части и загрузите их по отдельности.');
+      file = null; fileRow.style.display = 'none'; goBtn.disabled = true;
+      return;
+    }
+    file = f;
+    fileRow.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = f.name;
+    var sp = document.createElement('span');
+    sp.textContent = ' · ' + fmtSize(f.size);
+    fileRow.appendChild(b);
+    fileRow.appendChild(sp);
+    fileRow.style.display = 'block';
+    goBtn.disabled = false;
+  }
+
+  function putFile(url, ctype, f, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open('PUT', url);
+      xhr.setRequestHeader('Content-Type', ctype);
+      xhr.upload.onprogress = function (e) {
+        if (e.lengthComputable) onProgress(e.loaded / e.total);
+      };
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) resolve();
+        else reject(new Error('Не удалось загрузить файл (код ' + xhr.status + '). Попробуйте ещё раз.'));
+      };
+      xhr.onerror = function () {
+        reject(new Error('Связь прервалась во время загрузки. Проверьте интернет и попробуйте ещё раз.'));
+      };
+      xhr.send(f);
+    });
+  }
+
+  function postJson(path, body) {
+    return fetch(API + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) { return j; }, function () {
+        throw new Error('Сервис временно недоступен. Попробуйте ещё раз чуть позже.');
+      });
+    });
+  }
+
+  goBtn.addEventListener('click', function () {
+    if (!file || busy) return;
+    busy = true;
+    goBtn.disabled = true;
+    input.disabled = true;
+    showErr('');
+    var ext = extOf(file.name);
+    var ctype = ext === 'mp3' ? 'audio/mpeg' : 'audio/ogg';
+    setStatus('Готовим загрузку…', 0);
+    postJson('/upload', { filename: file.name, size: file.size })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || 'Не удалось начать загрузку. Попробуйте ещё раз.');
+        setStatus('Загружаем файл…', 0);
+        return putFile(j.upload_url, ctype, file, function (p) {
+          setStatus('Загружаем файл… ' + Math.round(p * 100) + '%', p);
+        }).then(function () { return j.task_id; });
+      })
+      .then(function (taskId) {
+        setStatus('Считаем длительность и стоимость…');
+        return postJson('/pay', { task_id: taskId }).then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.error) || 'Не удалось рассчитать стоимость. Попробуйте ещё раз.');
+          if (j.paid) { window.location.href = 'spasibo.html?task=' + encodeURIComponent(taskId); return; }
+          if (!j.confirmation_url) throw new Error('Не удалось создать платёж. Попробуйте ещё раз.');
+          var rub = Math.round(parseFloat(j.amount));
+          setStatus('Готово: ' + j.minutes + ' мин, к оплате ' + rub + ' ₽. Открываем страницу оплаты…');
+          window.location.href = j.confirmation_url;
+        });
+      })
+      .catch(function (e) {
+        showErr(e && e.message ? e.message : 'Что-то пошло не так. Попробуйте ещё раз.');
+        setStatus(null);
+        busy = false;
+        goBtn.disabled = !file;
+        input.disabled = false;
+      });
   });
-});
+
+  input.addEventListener('change', function () { setFile(input.files && input.files[0]); });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) setFile(f);
+  });
+})();
 </script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Как передать большой файл?","acceptedAnswer":{"@type":"Answer","text":"Ссылкой на Яндекс.Диск, Облако Mail или другой файлообменник — вставьте её в поле «Задача»."}},
-{"@type":"Question","name":"Насколько быстро вы делаете?","acceptedAnswer":{"@type":"Answer","text":"Расшифровка часа записи — обычно 2–3 часа. Обложки и ретушь — 1–2 дня. Срочные заказы — с надбавкой ×1,5."}},
-{"@type":"Question","name":"Что, если результат не понравится?","acceptedAnswer":{"@type":"Answer","text":"В пределах согласованного ТЗ правим бесплатно. Если задача не решена — возвращаем оплату."}},
-{"@type":"Question","name":"Вы даёте чек?","acceptedAnswer":{"@type":"Answer","text":"Да, исполнитель — самозанятый (НПД). Чек формируется в «Моём налоге»."}}
+{"@type":"Question","name":"Какие форматы файлов подходят?","acceptedAnswer":{"@type":"Answer","text":"MP3 и OGG/OPUS. Файлы WAV, M4A и видео MP4 пока не принимаются: перед загрузкой сконвертируйте их в MP3."}},
+{"@type":"Question","name":"Какой максимальный размер записи?","acceptedAnswer":{"@type":"Answer","text":"До 4 часов и до 1 ГБ на один файл. Длинную запись можно разбить на части."}},
+{"@type":"Question","name":"Когда будет готов текст?","acceptedAnswer":{"@type":"Answer","text":"Расшифровка запускается автоматически сразу после оплаты и обычно занимает несколько минут. Результат появляется на странице после оплаты."}},
+{"@type":"Question","name":"Вы даёте чек?","acceptedAnswer":{"@type":"Answer","text":"Да, исполнитель — самозанятый (НПД). Чек формируется в «Моём налоге»."}},
+{"@type":"Question","name":"Что происходит с моим файлом?","acceptedAnswer":{"@type":"Answer","text":"Файл обрабатывается сервисом распознавания Яндекс Cloud и удаляется после расшифровки. Готовый текст хранится 7 дней."}}
 ]}
 </script>
 </body>
